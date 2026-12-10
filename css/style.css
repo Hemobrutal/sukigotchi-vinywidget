@@ -1,0 +1,82 @@
+/* The page is transparent: VinyDesk lets clicks through where nothing is drawn. */
+html, body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  image-rendering: pixelated;
+}
+
+/* Each pixel of the art is 2 pixels of the page. */
+#device {
+  left: 0;
+  width: 264px;
+  height: 288px;
+  cursor: pointer;
+}
+
+#pond {
+  left: 270px;
+  width: 240px;
+  height: 288px;
+  cursor: none;
+}
+
+/* What Suki says: a soft cloud over the top of the screen. The page places it. */
+#bubble {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 5px 9px;
+  border: 2px solid #8fb5e8;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #3b4a6b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  box-shadow: 0 2px 0 #d8e8ff;
+}
+
+#bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: solid #8fb5e8;
+  border-width: 0 2px 2px 0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+/* A line at the bottom of the screen: her name, the song on the radio. The page places it. */
+#caption {
+  position: absolute;
+  padding: 1px 4px;
+  box-sizing: border-box;
+  color: #3b4a6b;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+#caption.night {
+  color: #eef3fb;
+  background: rgba(43, 53, 102, 0.82);
+}

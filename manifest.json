@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "sukigotchi",
+  "name": "Sukigotchi",
+  "name_i18n": {
+    "es-ES": "Sukigotchi",
+    "ja": "スキごっち"
+  },
+  "version": "1.0.0",
+  "author": "Hemobrutal",
+  "description": "Suki, the little angel seal, as a pixel-art virtual pet for your desktop. Feed her, bathe her, play with her and let her sleep. She dances to your music, feels the heat when your PC works hard, loves snow and rain, and brings you gifts. An example widget that uses everything a VinyDesk widget can do.",
+  "description_i18n": {
+    "es-ES": "Suki, la foquita ángel, como mascota virtual en pixel art para tu escritorio. Dale de comer, báñala, juega con ella y déjala dormir. Baila con tu música, pasa calor cuando tu PC trabaja mucho, le encantan la nieve y la lluvia y te trae regalos. Un widget de ejemplo que usa todo lo que puede hacer un widget de VinyDesk.",
+    "en": "Suki, the little angel seal, as a pixel-art virtual pet for your desktop. Feed her, bathe her, play with her and let her sleep. She dances to your music, feels the heat when your PC works hard, loves snow and rain, and brings you gifts. An example widget that uses everything a VinyDesk widget can do.",
+    "ja": "天使のアザラシ、スキちゃんがピクセルアートのペットになってデスクトップにやってきます。ごはん、おふろ、あそび、おやすみ。音楽に合わせておどり、PCががんばると暑がり、雪と雨が大好きで、プレゼントを持ってきてくれます。VinyDeskウィジェットにできることをすべて使ったサンプルです。"
+  },
+  "image": "preview.png",
+  "adult": false,
+  "lane": "web",
+  "kind": "web",
+  "window": {
+    "width": 264,
+    "height": 288,
+    "layer_mode": "desktop",
+    "click_through": false,
+    "alpha_hit_test": true,
+    "fps_limit": 30
+  },
+  "permissions": [
+    "media.read",
+    "audio.levels",
+    "system.metrics",
+    "files.folder",
+    "background",
+    "network.whitelist"
+  ],
+  "web": {
+    "entry_html": "index.html",
+    "allowed_hosts": [
+      "api.open-meteo.com",
+      "geocoding-api.open-meteo.com"
+    ],
+    "page": {
+      "width": 520,
+      "height": 300
+    },
+    "storage_mb": 64,
+    "settings": [
+      { "id": "pet_name", "name": "Her name", "type": "text", "default": "Suki" },
+      { "id": "use_theme_color", "name": "Paint the device in the VinyDesk accent", "type": "switch", "default": true },
+      { "id": "shell_color", "name": "Colour of the device", "type": "color", "default": "#5d9df6" },
+      { "id": "time_speed", "name": "How fast she needs you", "type": "choice", "default": "normal", "options": ["relaxed", "normal", "fast"] },
+      { "id": "sounds", "name": "Sounds", "type": "switch", "default": true },
+      { "id": "volume", "name": "Volume", "type": "number", "default": 60, "min": 0, "max": 100 },
+      { "id": "city", "name": "Your city, for the weather (empty: no weather)", "type": "text", "default": "" },
+      { "id": "music_bubble", "name": "Say the song that plays", "type": "switch", "default": true },
+      { "id": "night", "name": "Night sky", "type": "choice", "default": "theme", "options": ["theme", "always", "never"] }
+    ]
+  }
+}

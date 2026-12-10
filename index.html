@@ -1,0 +1,17 @@
+<!doctype html>
+<!--
+  Sukigotchi: Suki, the little angel seal, as a pixel-art virtual pet for VinyDesk.
+  MIT License, (c) 2026 Hemobrutal, see LICENSE.txt.
+-->
+<meta charset="utf-8">
+<title>Sukigotchi</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- The device: its shell, its screen with Suki and its three buttons, drawn 2 times bigger. -->
+<canvas id="device" width="132" height="144"></canvas>
+<!-- The pond of the fish game, to the right of the device. Hidden until the game starts. -->
+<canvas id="pond" width="120" height="144" hidden></canvas>
+<!-- What Suki says, and the line at the bottom of the screen. -->
+<div id="bubble" hidden></div>
+<div id="caption" hidden></div>
+<audio id="radio" preload="none"></audio>
+<script type="module" src="js/game.js"></script>

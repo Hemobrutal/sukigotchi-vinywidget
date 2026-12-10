@@ -1,0 +1,364 @@
+{
+ "suki": {
+  "frame": [
+   46,
+   39
+  ],
+  "stages": {
+   "baby": {
+    "idle": {
+     "row": 0,
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    "blink": {
+     "row": 1,
+     "frames": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "walk": {
+     "row": 2,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "eat": {
+     "row": 3,
+     "frames": 4,
+     "fps": 5,
+     "loop": false
+    },
+    "happy": {
+     "row": 4,
+     "frames": 4,
+     "fps": 8,
+     "loop": false
+    },
+    "sad": {
+     "row": 5,
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    "sleep": {
+     "row": 6,
+     "frames": 2,
+     "fps": 1,
+     "loop": true
+    },
+    "bath": {
+     "row": 7,
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    "dance": {
+     "row": 8,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "hot": {
+     "row": 9,
+     "frames": 2,
+     "fps": 3,
+     "loop": true
+    },
+    "dirty": {
+     "row": 10,
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    "love": {
+     "row": 11,
+     "frames": 2,
+     "fps": 3,
+     "loop": true
+    }
+   },
+   "little": {
+    "idle": {
+     "row": 12,
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    "blink": {
+     "row": 13,
+     "frames": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "walk": {
+     "row": 14,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "eat": {
+     "row": 15,
+     "frames": 4,
+     "fps": 5,
+     "loop": false
+    },
+    "happy": {
+     "row": 16,
+     "frames": 4,
+     "fps": 8,
+     "loop": false
+    },
+    "sad": {
+     "row": 17,
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    "sleep": {
+     "row": 18,
+     "frames": 2,
+     "fps": 1,
+     "loop": true
+    },
+    "bath": {
+     "row": 19,
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    "dance": {
+     "row": 20,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "hot": {
+     "row": 21,
+     "frames": 2,
+     "fps": 3,
+     "loop": true
+    },
+    "dirty": {
+     "row": 22,
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    "love": {
+     "row": 23,
+     "frames": 2,
+     "fps": 3,
+     "loop": true
+    }
+   },
+   "grown": {
+    "idle": {
+     "row": 24,
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    "blink": {
+     "row": 25,
+     "frames": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "walk": {
+     "row": 26,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "eat": {
+     "row": 27,
+     "frames": 4,
+     "fps": 5,
+     "loop": false
+    },
+    "happy": {
+     "row": 28,
+     "frames": 4,
+     "fps": 8,
+     "loop": false
+    },
+    "sad": {
+     "row": 29,
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    "sleep": {
+     "row": 30,
+     "frames": 2,
+     "fps": 1,
+     "loop": true
+    },
+    "bath": {
+     "row": 31,
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    "dance": {
+     "row": 32,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "hot": {
+     "row": 33,
+     "frames": 2,
+     "fps": 3,
+     "loop": true
+    },
+    "dirty": {
+     "row": 34,
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    "love": {
+     "row": 35,
+     "frames": 2,
+     "fps": 3,
+     "loop": true
+    }
+   }
+  }
+ },
+ "items": {
+  "icon_food": [
+   0,
+   0
+  ],
+  "icon_play": [
+   8,
+   0
+  ],
+  "icon_bath": [
+   16,
+   0
+  ],
+  "icon_sleep": [
+   24,
+   0
+  ],
+  "icon_pet": [
+   32,
+   0
+  ],
+  "icon_stats": [
+   40,
+   0
+  ],
+  "icon_album": [
+   48,
+   0
+  ],
+  "icon_radio": [
+   56,
+   0
+  ],
+  "fish": [
+   0,
+   8
+  ],
+  "heart": [
+   8,
+   8
+  ],
+  "heart_empty": [
+   16,
+   8
+  ],
+  "star": [
+   24,
+   8
+  ],
+  "bubble": [
+   32,
+   8
+  ],
+  "note": [
+   40,
+   8
+  ],
+  "zz": [
+   48,
+   8
+  ],
+  "parcel": [
+   56,
+   8
+  ],
+  "gift_shell": [
+   0,
+   16
+  ],
+  "gift_star": [
+   8,
+   16
+  ],
+  "gift_ribbon": [
+   16,
+   16
+  ],
+  "gift_pearl": [
+   24,
+   16
+  ],
+  "gift_snow": [
+   32,
+   16
+  ],
+  "gift_feather": [
+   40,
+   16
+  ],
+  "sun": [
+   48,
+   16
+  ],
+  "cloud": [
+   56,
+   16
+  ],
+  "rain": [
+   0,
+   24
+  ],
+  "snow": [
+   8,
+   24
+  ]
+ },
+ "device": {
+  "size": [
+   132,
+   144
+  ],
+  "screen": [
+   30,
+   48,
+   72,
+   60
+  ],
+  "buttons": [
+   [
+    50,
+    118
+   ],
+   [
+    66,
+    121
+   ],
+   [
+    82,
+    118
+   ]
+  ]
+ }
+}
