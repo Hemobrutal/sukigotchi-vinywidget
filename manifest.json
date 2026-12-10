@@ -19,7 +19,7 @@
   "lane": "web",
   "kind": "web",
   "window": {
-    "width": 264,
+    "width": 420,
     "height": 288,
     "layer_mode": "desktop",
     "click_through": false,
@@ -41,7 +41,7 @@
       "geocoding-api.open-meteo.com"
     ],
     "page": {
-      "width": 520,
+      "width": 670,
       "height": 300
     },
     "storage_mb": 64,

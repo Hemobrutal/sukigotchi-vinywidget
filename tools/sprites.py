@@ -380,10 +380,10 @@ ITEMS = {
 
 # --- The device: a classic egg, in the Cloud Angel style -----------------------------------------
 
-DW, DH = 132, 144
-SCREEN = (30, 48, 72, 60)  # x, y, width, height
-BUTTONS = [(50, 118), (66, 121), (82, 118)]
-EGG = (66, 77, 60, 65, 0.1)  # centre x, centre y, half width, half height, how much wider below
+DW, DH = 210, 144
+SCREEN = (69, 48, 72, 60)  # x, y, width, height
+BUTTONS = [(89, 118), (105, 121), (121, 118)]
+EGG = (105, 77, 60, 65, 0.1)  # centre x, centre y, half width, half height, how much wider below
 RIM = (4, 7)  # The accent ring: from 4 to 7 pixels inside the edge of the egg, all the way round.
 STAR = ["..y..", ".yYy.", "yYYYy", ".yYy.", "..y.."]
 HEART = [".h.h.", "hhhhh", ".hhh.", "..h.."]
@@ -410,62 +410,79 @@ def ring(cx, cy, rx, ry, width):
     return inside
 
 
-def capsule(ax, ay, bx, by, width_a, width_b):
-    """A feather: from (ax, ay) to (bx, by), from one width to the other, with round ends."""
+def leaf(bx, by, angle, length, width, bend):
+    """A feather: from its base along `angle`, round, then pointed, its tip bending upward.
+    Returns whether a point is in it, and how far along it (0 at the base, 1 at the tip)."""
+    a = math.radians(angle)
+    dx, dy = math.cos(a), math.sin(a)
+    nx, ny = -dy, dx
 
-    def inside(x, y):
-        vx, vy = bx - ax, by - ay
-        t = max(0.0, min(1.0, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)))
-        r = width_a + (width_b - width_a) * t
-        return math.hypot(x - ax - vx * t, y - ay - vy * t) <= r
+    def along(x, y):
+        px, py = x - bx, y - by
+        t = (px * dx + py * dy) / length
+        if not 0 <= t <= 1:
+            return None
+        s = px * nx + py * ny - bend * length * t * t
+        # Full width most of the way, then a pointed tip.
+        half = width * (1.0 if t < 0.55 else math.sqrt(max(0.0, (1 - t) / 0.45)))
+        return t if abs(s) <= half else None
 
-    return inside
+    return along
 
 
-def draw_wing(image, root_x, root_y, tip_x, tip_y):
-    """A left angel wing: an arm from the shoulder up and out, long feathers hanging from it
-    down and out, and a scalloped row of soft coverts along the arm. Each feather is
-    outlined, so they read one by one."""
+TIERS = {
+    # The feathers behind are bluer, the ones in front whiter: that gives the wing its depth.
+    "long": [P["halo"], P["wing"], P["white"]],
+    "middle": [P["wing"], P["white"], P["white"]],
+    "small": [P["white"], P["white"], P["white"]],
+}
 
-    def layer(shape, colour):
-        pixels = {
-            (x, y)
-            for y in range(image.height)
-            for x in range(image.width)
-            if shape(x + 0.5, y + 0.5)
-        }
-        for x, y in pixels:
-            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if (nx, ny) not in pixels and 0 <= nx < image.width and 0 <= ny < image.height:
-                    image.putpixel((nx, ny), P["halo_line"] + (255,))
-        for x, y in pixels:
-            image.putpixel((x, y), colour(x, y) + (255,))
+
+def draw_wing(image, rx, ry, size=1.0):
+    """A left angel wing, its shoulder at (rx, ry): long feathers behind, middle ones over
+    them and small ones along its top edge. A strong line goes round the outside, and a
+    soft one between feathers."""
+    owner = {}
+
+    def layer(along, tones, name):
+        pixels = {}
+        for y in range(image.height):
+            for x in range(image.width):
+                t = along(x + 0.5, y + 0.5)
+                if t is not None:
+                    pixels[(x, y)] = t
+        for (x, y) in pixels:
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if q in pixels or not (0 <= q[0] < image.width and 0 <= q[1] < image.height):
+                    continue
+                if q in owner and owner[q] != "edge":
+                    image.putpixel(q, P["halo"] + (255,))
+                else:
+                    image.putpixel(q, P["halo_line"] + (255,))
+                    owner[q] = "edge"
+        for (x, y), t in pixels.items():
+            tone = tones[0] if t < 0.3 else (tones[1] if t < 0.65 else tones[2])
+            image.putpixel((x, y), tone + (255,))
+            owner[(x, y)] = name
 
     def arm(s):
-        return root_x + (tip_x - root_x) * s, root_y + (tip_y - root_y) * s
+        """The top edge of the wing: an arc from the shoulder, up and out to the tip."""
+        return rx - 34 * size * s, ry - (32 * s + 10 * s * (1 - s)) * size
 
-    # The long feathers, the outer ones first, so the inner ones lie over them.
-    for index in range(6, -1, -1):
-        s = 0.3 + index * 0.7 / 6
-        ax, ay = arm(s)
-        angle = math.radians(95 + 22 * index / 6)
-        length = 12 + 8 * index / 6
-        fx, fy = ax + math.cos(angle) * length, ay + math.sin(angle) * length
-
-        def colour(x, y, fx=fx, fy=fy):
-            return P["wing"] if math.hypot(x - fx, y - fy) < 4.5 else P["white"]
-
-        layer(capsule(ax, ay, fx, fy, 3.4, 2.0), colour)
-    # The coverts along the arm, one round edge after another.
-    covert_parts = []
-    for index in range(6):
-        cx, cy = arm(0.25 + index * 0.75 / 5)
-        covert_parts.append((cx, cy + 1.5, 5.2 - index * 0.35))
-
-    def coverts(x, y):
-        return any(math.hypot(x - cx, y - cy) <= r for cx, cy, r in covert_parts)
-
-    layer(coverts, lambda x, y: P["white"] if y < root_y - 14 else P["snow"])
+    rows = [
+        # (tier, feathers, from, to along the arm, angle at the shoulder, at the tip,
+        #  length there, there, width)
+        ("long", 7, 0.10, 1.0, 135, 208, 30, 24, 3.6),
+        ("middle", 6, 0.06, 0.80, 128, 192, 18, 14, 3.4),
+        ("small", 7, 0.0, 0.92, 118, 178, 9, 7, 3.0),
+    ]
+    for tier, count, start, end, first, last, near, far, width in rows:
+        # From the tip to the shoulder: each feather lies over the one above it.
+        for i in reversed(range(count)):
+            k = i / (count - 1)
+            bx, by = arm(start + (end - start) * k)
+            along = leaf(bx, by, first + (last - first) * k, (near + (far - near) * k) * size, width * size, 0.12)
+            layer(along, TIERS[tier], tier)
 
 
 def draw_device():
@@ -475,12 +492,12 @@ def draw_device():
 
     # Wings behind the egg, coming out of its shoulders.
     left_wing = Image.new("RGBA", (DW // 2, DH), (0, 0, 0, 0))
-    draw_wing(left_wing, 40, 52, 15, 18)
+    draw_wing(left_wing, 60, 64)
     shell.alpha_composite(left_wing)
     shell.alpha_composite(left_wing.transpose(Image.FLIP_LEFT_RIGHT), (DW - DW // 2, 0))
 
     # The halo above it.
-    halo = ring(66, 7, 22, 3.4, 3)
+    halo = ring(105, 7, 22, 3.4, 3)
     for y in range(DH):
         for x in range(DW):
             if halo(x + 0.5, y + 0.5):
@@ -533,11 +550,11 @@ def draw_device():
         assert depth(bx, by) >= rim_in + 9, f"the button at {(bx, by)} does not fit inside the rim"
 
     # Little stars and hearts printed on the plate, above the screen.
-    for x, y in ((40, 30), (87, 30)):
+    for x, y in ((79, 30), (126, 30)):
         stamp(shell, STAR, x, y)
-    for x, y in ((52, 36), (75, 36)):
+    for x, y in ((91, 36), (114, 36)):
         stamp(shell, HEART, x, y)
-    stamp(shell, ["..lllll..", ".l.....l.", "..lllll..", "....h....", "...hhh...", "....h...."], 62, 25)
+    stamp(shell, ["..lllll..", ".l.....l.", "..lllll..", "....h....", "...hhh...", "....h...."], 101, 25)
     # The bezel of the screen, and the screen itself, a hole the page paints behind.
     for x in range(sx - 2, sx + sw + 2):
         for y in range(sy - 2, sy + sh + 2):
@@ -600,7 +617,7 @@ def main():
 
 def make_preview(shell, trim, rows):
     """preview.png, 512 x 512: the device on a soft sky, with Suki happy inside."""
-    scale = 3
+    scale = 2
     sky = Image.new("RGBA", (512, 512))
     for y in range(512):
         colour = tuple(round(a + (b - a) * y / 511) for a, b in zip(P["white"], P["halo"]))

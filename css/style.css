@@ -16,13 +16,13 @@ canvas {
 /* Each pixel of the art is 2 pixels of the page. */
 #device {
   left: 0;
-  width: 264px;
+  width: 420px;
   height: 288px;
   cursor: pointer;
 }
 
 #pond {
-  left: 270px;
+  left: 426px;
   width: 240px;
   height: 288px;
   cursor: none;

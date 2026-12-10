@@ -71,7 +71,8 @@ const pondDraw = pond.getContext("2d");
 draw.imageSmoothingEnabled = false;
 pondDraw.imageSmoothingEnabled = false;
 // What Suki says goes over the top of the screen, and the caption along its bottom.
-const PAGE_SCALE = 264 / device.width;
+// Each pixel of the art is 2 pixels of the page (see css/style.css).
+const PAGE_SCALE = 2;
 Object.assign(bubble.style, {
   left: `${(SX + 2) * PAGE_SCALE}px`,
   top: `${(SY + 12) * PAGE_SCALE}px`,
