@@ -13,16 +13,16 @@ canvas {
   image-rendering: pixelated;
 }
 
-/* Each pixel of the art is 2 pixels of the page. */
+/* The device canvas is one pixel per pixel of the page; the pond is drawn 2 times bigger. */
 #device {
   left: 0;
-  width: 420px;
-  height: 288px;
+  width: 423px;
+  height: 291px;
   cursor: pointer;
 }
 
 #pond {
-  left: 426px;
+  left: 429px;
   width: 240px;
   height: 288px;
   cursor: none;

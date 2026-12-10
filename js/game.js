@@ -42,14 +42,20 @@ const load = (src) =>
     image.src = src;
   });
 const atlas = await fetch("sprites/atlas.json").then((reply) => reply.json());
-const [sukiSheet, itemSheet, shellImage, trimImage] = await Promise.all(
-  ["sprites/suki.png", "sprites/items.png", "sprites/device.png", "sprites/device_trim.png"].map(load),
+const [sukiSheet, itemSheet, shellImage, tintImage] = await Promise.all(
+  ["sprites/suki.png", "sprites/items.png", "sprites/device.png", "sprites/device_tint.png"].map(load),
 );
 const [FRAME_W, FRAME_H] = atlas.suki.frame;
-const [SX, SY, SW, SH] = atlas.device.screen;
-const BUTTONS = atlas.device.buttons;
-// Where Suki stands on the screen.
-const SUKI_Y = 10;
+// The device is drawn DEVICE_SCALE times bigger than its art, and everything on its screen
+// at one pixel per pixel: the screen, like a real one, is finer than the shell.
+const DEVICE_SCALE = atlas.device.scale;
+const [SX, SY, SW, SH] = atlas.device.screen.map((value) => value * DEVICE_SCALE);
+const BUTTONS = atlas.device.buttons.map((values) => values.map((value) => value * DEVICE_SCALE));
+// One icon, and the bars of icons along the top and the bottom of the screen.
+const ITEM = atlas.item;
+const BAR = ITEM + 1;
+// Where Suki stands on the screen: her feet a little over the bottom bar.
+const SUKI_Y = SH - BAR - FRAME_H + 2;
 const ICONS = ["food", "play", "bath", "sleep", "pet", "stats", "album", "radio"];
 const GIFTS = ["gift_shell", "gift_star", "gift_ribbon", "gift_pearl", "gift_snow", "gift_feather"];
 const COLOURS = {
@@ -71,38 +77,40 @@ const pondDraw = pond.getContext("2d");
 draw.imageSmoothingEnabled = false;
 pondDraw.imageSmoothingEnabled = false;
 // What Suki says goes over the top of the screen, and the caption along its bottom.
-// Each pixel of the art is 2 pixels of the page (see css/style.css).
-const PAGE_SCALE = 2;
+// The device canvas is one pixel per pixel of the page (see css/style.css).
 Object.assign(bubble.style, {
-  left: `${(SX + 2) * PAGE_SCALE}px`,
-  top: `${(SY + 12) * PAGE_SCALE}px`,
-  width: `${(SW - 4) * PAGE_SCALE}px`,
+  left: `${SX + 3}px`,
+  top: `${SY + BAR + 2}px`,
+  width: `${SW - 6}px`,
 });
 Object.assign(caption.style, {
-  left: `${SX * PAGE_SCALE}px`,
-  top: `${(SY + SH - 22) * PAGE_SCALE}px`,
-  width: `${SW * PAGE_SCALE}px`,
+  left: `${SX}px`,
+  top: `${SY + SH - BAR - 16}px`,
+  width: `${SW}px`,
 });
 
-/** The trim of the device, painted in a colour. */
+/** The face of the egg, in the chosen colour: its own pixels take the hue and keep their light. */
 const trim = document.createElement("canvas");
-trim.width = trimImage.width;
-trim.height = trimImage.height;
+trim.width = tintImage.width;
+trim.height = tintImage.height;
 function paintTrim() {
   const chosen = settings().use_theme_color ? theme.accent : settings().shell_color;
   const colour = /^#[0-9a-f]{6}$/i.test(chosen || "") ? chosen : DEFAULTS.shell_color;
   const paint = trim.getContext("2d");
   paint.clearRect(0, 0, trim.width, trim.height);
   paint.globalCompositeOperation = "source-over";
-  paint.drawImage(trimImage, 0, 0);
-  paint.globalCompositeOperation = "source-in";
+  paint.drawImage(tintImage, 0, 0);
+  paint.globalCompositeOperation = "color";
   paint.fillStyle = colour;
   paint.fillRect(0, 0, trim.width, trim.height);
+  paint.globalCompositeOperation = "destination-in";
+  paint.drawImage(tintImage, 0, 0);
+  paint.globalCompositeOperation = "source-over";
 }
 
 function item(name, x, y, target = draw) {
   const [ix, iy] = atlas.items[name];
-  target.drawImage(itemSheet, ix, iy, 8, 8, Math.round(x), Math.round(y), 8, 8);
+  target.drawImage(itemSheet, ix, iy, ITEM, ITEM, Math.round(x), Math.round(y), ITEM, ITEM);
 }
 
 // Digits 3 x 5, for scores and counts.
@@ -269,8 +277,8 @@ function sparkle(name, count = 1, from = { x: 0, y: 0 }) {
   for (let index = 0; index < count; index += 1) {
     floating.push({
       name,
-      x: suki.x + 18 + from.x + (Math.random() * 18 - 9),
-      y: 20 + from.y + Math.random() * 6,
+      x: suki.x + FRAME_W / 2 - ITEM / 2 + from.x + (Math.random() * 20 - 10),
+      y: SUKI_Y + 8 + from.y + Math.random() * 6,
       vx: Math.random() * 0.4 - 0.2,
       vy: -0.25 - Math.random() * 0.25,
       until: Date.now() + 1500 + Math.random() * 800,
@@ -431,8 +439,8 @@ function photoImage(name) {
 
 async function takePhoto() {
   const picture = document.createElement("canvas");
-  picture.width = device.width * 3;
-  picture.height = device.height * 3;
+  picture.width = device.width * 2;
+  picture.height = device.height * 2;
   const paint = picture.getContext("2d");
   paint.imageSmoothingEnabled = false;
   const was = view;
@@ -476,7 +484,7 @@ const songName = () => (songs?.[track] || "").split("/").pop().replace(/\.[^.]+$
 
 const GAME_MS = 30_000;
 // Where Suki swims in the pond, and how far she goes.
-const POND_SUKI_Y = 97;
+const POND_SUKI_Y = 144 - 8 - FRAME_H;
 const POND_RIGHT = 120 - FRAME_W;
 const game = { until: 0, score: 0, x: 37, things: [], nextThing: 0 };
 
@@ -508,14 +516,15 @@ function playGame(now) {
     return;
   }
   if (now >= game.nextThing) {
-    game.things.push({ name: Math.random() < 0.2 ? "star" : "fish", x: 4 + Math.random() * 104, y: -8, vy: 0.8 + Math.random() * 0.8 });
+    game.things.push({ name: Math.random() < 0.2 ? "star" : "fish", x: 4 + Math.random() * (120 - 8 - ITEM), y: -ITEM, vy: 0.8 + Math.random() * 0.8 });
     game.nextThing = now + 550 + Math.random() * 500;
   }
-  const catcher = { left: game.x + 2, right: game.x + 28, top: POND_SUKI_Y + 6, bottom: POND_SUKI_Y + 22 };
+  // Her head, at the left of her frame, catches what falls.
+  const catcher = { left: game.x + 4, right: game.x + 32, top: POND_SUKI_Y + 8, bottom: POND_SUKI_Y + 30 };
   game.things = game.things.filter((thing) => {
     thing.y += thing.vy;
-    const cx = thing.x + 4;
-    const cy = thing.y + 4;
+    const cx = thing.x + ITEM / 2;
+    const cy = thing.y + ITEM / 2;
     if (cx >= catcher.left && cx <= catcher.right && cy >= catcher.top && cy <= catcher.bottom) {
       game.score += thing.name === "star" ? 2 : 1;
       beep("catch");
@@ -570,14 +579,14 @@ device.addEventListener("click", (event) => {
   const box = device.getBoundingClientRect();
   const x = ((event.clientX - box.left) / box.width) * device.width;
   const y = ((event.clientY - box.top) / box.height) * device.height;
-  const button = BUTTONS.findIndex(([bx, by]) => Math.hypot(x - bx, y - by) <= 8);
+  const button = BUTTONS.findIndex(([bx, by, radius]) => Math.hypot(x - bx, y - by) <= radius + 3);
   if (button >= 0) {
     press(button);
     return;
   }
   // The icons along the top and the bottom of the screen.
-  const top = y >= SY && y < SY + 10;
-  const bottom = y >= SY + SH - 10 && y < SY + SH;
+  const top = y >= SY && y < SY + BAR;
+  const bottom = y >= SY + SH - BAR && y < SY + SH;
   if (x >= SX && x < SX + SW && (top || bottom)) {
     choose(Math.min(3, Math.floor((x - SX) / (SW / 4))) + (bottom ? 4 : 0));
     return;
@@ -585,7 +594,7 @@ device.addEventListener("click", (event) => {
   // Suki herself: a cuddle.
   const sx = SX + suki.x;
   const sy = SY + SUKI_Y;
-  if (view === "home" && x >= sx + 2 && x <= sx + 44 && y >= sy + 8 && y <= sy + 38) choose(ICONS.indexOf("pet"));
+  if (view === "home" && x >= sx + 4 && x <= sx + FRAME_W - 4 && y >= sy + 10 && y <= sy + FRAME_H - 2) choose(ICONS.indexOf("pet"));
 });
 
 addEventListener("keydown", (event) => {
@@ -596,7 +605,7 @@ addEventListener("keydown", (event) => {
 
 // --- Drawing -------------------------------------------------------------------------------------
 
-const STARS = Array.from({ length: 14 }, (_, index) => [(index * 37) % 64, 10 + ((index * 23) % 34)]);
+const STARS = Array.from({ length: 20 }, (_, index) => [(index * 37) % SW, BAR + 2 + ((index * 23) % (SH - 2 * BAR - 4))]);
 
 function drawSky(now, target, width, height) {
   const dark = night() || pet.asleep;
@@ -654,66 +663,66 @@ function drawSuki(target, now, x, y, animation) {
 function drawHome(now) {
   // A soft cloud floor.
   draw.fillStyle = night() || pet.asleep ? "#6b78b0" : "#ffffff";
-  draw.fillRect(0, SH - 16, SW, 6);
-  draw.fillRect(5, SH - 17, SW - 10, 1);
+  draw.fillRect(0, SH - BAR - 6, SW, 6);
+  draw.fillRect(6, SH - BAR - 7, SW - 12, 1);
   drawSuki(draw, now, suki.x, SUKI_Y, chooseAnimation(now));
   if (pet.asleep) {
-    item("zz", suki.x + 6 + Math.sin(now / 500) * 2, 12 + ((now / 120) % 6));
+    item("zz", suki.x + 6 + Math.sin(now / 500) * 2, SUKI_Y + 2 + ((now / 120) % 6));
   }
-  if (pc && pc.download > 2_000_000 && !pet.asleep) item("parcel", suki.x + 40, 40);
+  if (pc && pc.download > 2_000_000 && !pet.asleep) item("parcel", suki.x + FRAME_W - 8, SH - BAR - ITEM - 4);
 }
 
 function drawStats() {
   const rows = [["icon_food", "food"], ["icon_play", "joy"], ["icon_bath", "clean"], ["icon_sleep", "energy"]];
   rows.forEach(([icon, need], row) => {
-    const y = 12 + row * 9;
-    item(icon, 6, y);
+    const y = BAR + 2 + row * 11;
+    item(icon, 8, y);
     const full = Math.ceil(pet.needs[need] / 20);
-    for (let heart = 0; heart < 5; heart += 1) item(heart < full ? "heart" : "heart_empty", 20 + heart * 9, y);
+    for (let heart = 0; heart < 5; heart += 1) item(heart < full ? "heart" : "heart_empty", 26 + heart * 13, y);
   });
 }
 
 function drawAlbum() {
   if (page === 0 || photos.length === 0) {
     GIFTS.forEach((gift, index) => {
-      const x = 8 + (index % 3) * 22;
-      const y = 15 + Math.floor(index / 3) * 16;
+      const x = 10 + (index % 3) * 32;
+      const y = BAR + 6 + Math.floor(index / 3) * 18;
       const count = pet.gifts[gift] || 0;
       draw.globalAlpha = count ? 1 : 0.25;
       item(gift, x, y);
       draw.globalAlpha = 1;
-      if (count) number(Math.min(count, 99), x + 10, y + 2, COLOURS.line);
+      if (count) number(Math.min(count, 99), x + ITEM + 2, y + 4, COLOURS.line);
     });
     return;
   }
   const image = photoImage(photos[page - 1]);
   if (image.complete && image.naturalWidth) {
-    const height = 34;
+    const height = SH - 2 * BAR - 8;
     const width = Math.round((image.naturalWidth / image.naturalHeight) * height);
     draw.fillStyle = "#ffffff";
-    draw.fillRect((SW - width) / 2 - 2, 11, width + 4, height + 4);
-    draw.drawImage(image, (SW - width) / 2, 13, width, height);
+    draw.fillRect((SW - width) / 2 - 2, BAR + 2, width + 4, height + 4);
+    draw.drawImage(image, (SW - width) / 2, BAR + 4, width, height);
   }
 }
 
 /** Where an icon is: four along the top of the screen and four along the bottom. */
-const iconAt = (index) => ({ x: (index % 4) * (SW / 4), y: index < 4 ? 0 : SH - 10 });
+const iconAt = (index) => ({ x: (index % 4) * (SW / 4), y: index < 4 ? 0 : SH - BAR });
 
 function drawIcons() {
   draw.fillStyle = "rgba(255,255,255,0.75)";
-  draw.fillRect(0, 0, SW, 10);
-  draw.fillRect(0, SH - 10, SW, 10);
+  draw.fillRect(0, 0, SW, BAR);
+  draw.fillRect(0, SH - BAR, SW, BAR);
   ICONS.forEach((icon, index) => {
     const { x, y } = iconAt(index);
     if (index === cursor) {
       draw.fillStyle = COLOURS.halo;
-      draw.fillRect(x, y, SW / 4, 10);
+      draw.fillRect(Math.round(x), y, Math.round(SW / 4), BAR);
     }
     draw.globalAlpha = index === cursor ? 1 : 0.7;
-    item(`icon_${icon}`, x + (SW / 4 - 8) / 2, y + 1);
+    item(`icon_${icon}`, x + (SW / 4 - ITEM) / 2, y + 1);
     draw.globalAlpha = 1;
   });
-  if (weather) item(weather, SW - 9, 11);
+  if (weather) item(weather, SW - ITEM - 1, BAR + 1);
 }
 
 function drawFloating(now) {
@@ -729,9 +738,9 @@ function drawButtons() {
   // ◀ choose, ● accept, ▶ back: little white marks on the three buttons.
   draw.fillStyle = "#ffffff";
   const [[ax, ay], [bx, by], [cx, cy]] = BUTTONS;
-  for (let row = -2; row <= 2; row += 1) draw.fillRect(ax - 1 + Math.abs(row), ay + row, 3 - Math.abs(row), 1);
-  draw.fillRect(bx - 1, by - 1, 3, 3);
-  for (let row = -2; row <= 2; row += 1) draw.fillRect(cx - 1, cy + row, 3 - Math.abs(row), 1);
+  for (let row = -3; row <= 3; row += 1) draw.fillRect(ax - 2 + Math.abs(row), ay + row, 4 - Math.abs(row), 1);
+  draw.fillRect(bx - 2, by - 2, 4, 4);
+  for (let row = -3; row <= 3; row += 1) draw.fillRect(cx - 1, cy + row, 4 - Math.abs(row), 1);
 }
 
 function setCaption(text) {
@@ -759,8 +768,8 @@ function render(now) {
   drawFloating(now);
   drawIcons();
   draw.restore();
-  draw.drawImage(shellImage, 0, 0);
-  draw.drawImage(trim, 0, 0);
+  draw.drawImage(shellImage, 0, 0, device.width, device.height);
+  draw.drawImage(trim, 0, 0, device.width, device.height);
   drawButtons();
 }
 

@@ -19,7 +19,7 @@ KINDS = {
     "html", "htm", "css", "js", "mjs", "json", "txt", "wasm", "png", "jpg", "jpeg", "webp",
     "gif", "svg", "avif", "woff2", "mp3", "m4a", "ogg", "flac", "wav",
 }
-LEFT_OUT = {"dist", "tools"}
+LEFT_OUT = {"dist", "tools", "art"}
 
 
 def files():

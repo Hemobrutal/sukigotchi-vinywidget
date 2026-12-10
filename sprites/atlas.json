@@ -1,15 +1,15 @@
 {
  "suki": {
   "frame": [
-   46,
-   39
+   51,
+   48
   ],
   "stages": {
    "baby": {
     "idle": {
      "row": 0,
-     "frames": 4,
-     "fps": 3,
+     "frames": 2,
+     "fps": 2,
      "loop": true
     },
     "blink": {
@@ -20,8 +20,8 @@
     },
     "walk": {
      "row": 2,
-     "frames": 4,
-     "fps": 6,
+     "frames": 2,
+     "fps": 4,
      "loop": true
     },
     "eat": {
@@ -56,8 +56,8 @@
     },
     "dance": {
      "row": 8,
-     "frames": 4,
-     "fps": 6,
+     "frames": 2,
+     "fps": 4,
      "loop": true
     },
     "hot": {
@@ -82,8 +82,8 @@
    "little": {
     "idle": {
      "row": 12,
-     "frames": 4,
-     "fps": 3,
+     "frames": 2,
+     "fps": 2,
      "loop": true
     },
     "blink": {
@@ -94,8 +94,8 @@
     },
     "walk": {
      "row": 14,
-     "frames": 4,
-     "fps": 6,
+     "frames": 2,
+     "fps": 4,
      "loop": true
     },
     "eat": {
@@ -130,8 +130,8 @@
     },
     "dance": {
      "row": 20,
-     "frames": 4,
-     "fps": 6,
+     "frames": 2,
+     "fps": 4,
      "loop": true
     },
     "hot": {
@@ -156,8 +156,8 @@
    "grown": {
     "idle": {
      "row": 24,
-     "frames": 4,
-     "fps": 3,
+     "frames": 2,
+     "fps": 2,
      "loop": true
     },
     "blink": {
@@ -168,8 +168,8 @@
     },
     "walk": {
      "row": 26,
-     "frames": 4,
-     "fps": 6,
+     "frames": 2,
+     "fps": 4,
      "loop": true
     },
     "eat": {
@@ -204,8 +204,8 @@
     },
     "dance": {
      "row": 32,
-     "frames": 4,
-     "fps": 6,
+     "frames": 2,
+     "fps": 4,
      "loop": true
     },
     "hot": {
@@ -229,136 +229,141 @@
    }
   }
  },
+ "item": 12,
  "items": {
   "icon_food": [
    0,
    0
   ],
   "icon_play": [
-   8,
+   12,
    0
   ],
   "icon_bath": [
-   16,
-   0
-  ],
-  "icon_sleep": [
    24,
    0
   ],
+  "icon_sleep": [
+   36,
+   0
+  ],
   "icon_pet": [
-   32,
-   0
-  ],
-  "icon_stats": [
-   40,
-   0
-  ],
-  "icon_album": [
    48,
    0
   ],
+  "icon_stats": [
+   60,
+   0
+  ],
+  "icon_album": [
+   72,
+   0
+  ],
   "icon_radio": [
-   56,
+   84,
    0
   ],
   "fish": [
    0,
-   8
+   12
   ],
   "heart": [
-   8,
-   8
+   12,
+   12
   ],
   "heart_empty": [
-   16,
-   8
+   24,
+   12
   ],
   "star": [
-   24,
-   8
+   36,
+   12
   ],
   "bubble": [
-   32,
-   8
+   48,
+   12
   ],
   "note": [
-   40,
-   8
+   60,
+   12
   ],
   "zz": [
-   48,
-   8
+   72,
+   12
   ],
   "parcel": [
-   56,
-   8
+   84,
+   12
   ],
   "gift_shell": [
    0,
-   16
+   24
   ],
   "gift_star": [
-   8,
-   16
+   12,
+   24
   ],
   "gift_ribbon": [
-   16,
-   16
+   24,
+   24
   ],
   "gift_pearl": [
-   24,
-   16
+   36,
+   24
   ],
   "gift_snow": [
-   32,
-   16
+   48,
+   24
   ],
   "gift_feather": [
-   40,
-   16
+   60,
+   24
   ],
   "sun": [
-   48,
-   16
+   72,
+   24
   ],
   "cloud": [
-   56,
-   16
+   84,
+   24
   ],
   "rain": [
    0,
-   24
+   36
   ],
   "snow": [
-   8,
-   24
+   12,
+   36
   ]
  },
  "device": {
   "size": [
-   210,
-   144
+   141,
+   97
   ],
   "screen": [
-   69,
-   48,
-   72,
-   60
+   53,
+   40,
+   34,
+   24
   ],
   "buttons": [
    [
-    89,
-    118
+    57,
+    72,
+    5
    ],
    [
-    105,
-    121
+    70,
+    76,
+    5
    ],
    [
-    121,
-    118
+    83,
+    72,
+    5
    ]
-  ]
+  ],
+  "scale": 3
  }
 }

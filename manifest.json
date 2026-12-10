@@ -19,8 +19,8 @@
   "lane": "web",
   "kind": "web",
   "window": {
-    "width": 420,
-    "height": 288,
+    "width": 423,
+    "height": 291,
     "layer_mode": "desktop",
     "click_through": false,
     "alpha_hit_test": true,

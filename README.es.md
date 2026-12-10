@@ -97,9 +97,10 @@ Descarga `sukigotchi.vinywidget` de la [última Release](https://github.com/Hemo
 | `index.html`, `css/style.css` | La página. |
 | `js/game.js` | La vida de Suki, el juego y todo lo que habla con VinyDesk. |
 | `js/text.js` | Lo que dice, en inglés, español y japonés. |
-| `sprites/` | El pixel art: `suki.png` (todas sus animaciones en 3 tamaños), `items.png`, `device.png` y `device_trim.png` (la parte que se pinta con el acento), y `atlas.json`, que dice dónde está cada cosa. |
+| `art/` | El arte, dibujado en grande sobre fondo magenta: Suki en 12 poses, el aparato y los iconos. |
+| `sprites/` | El pixel art que usa la página, sacado de `art/`: `suki.png` (todas sus animaciones en 3 tamaños), `items.png`, `device.png` y `device_tint.png` (la parte que toma el color del acento), y `atlas.json`, que dice dónde está cada cosa. |
 | `preview.png` | La imagen del Catálogo. |
-| `tools/sprites.py` | Dibuja todo el pixel art. Suki está escrita a mano ahí, fila a fila: cambia una fila y ejecuta `python tools/sprites.py` (necesita Pillow). |
+| `tools/sprites.py` | Convierte `art/` en `sprites/`: recorta cada pieza del magenta y la reduce a píxeles reales. Cambia una imagen de `art/` y ejecuta `python tools/sprites.py` (necesita Pillow y NumPy). |
 | `tools/pack.py` | Crea el `.vinywidget`. |
 
 ## Crearlo tú
