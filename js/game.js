@@ -71,6 +71,7 @@ const device = document.getElementById("device");
 const pond = document.getElementById("pond");
 const bubble = document.getElementById("bubble");
 const caption = document.getElementById("caption");
+const tip = document.getElementById("tip");
 const radio = document.getElementById("radio");
 const draw = device.getContext("2d");
 const pondDraw = pond.getContext("2d");
@@ -484,7 +485,7 @@ const songName = () => (songs?.[track] || "").split("/").pop().replace(/\.[^.]+$
 
 const GAME_MS = 30_000;
 // Where Suki swims in the pond, and how far she goes.
-const POND_SUKI_Y = 144 - 8 - FRAME_H;
+const POND_SUKI_Y = pond.height - 8 - FRAME_H;
 const POND_RIGHT = 120 - FRAME_W;
 const game = { until: 0, score: 0, x: 37, things: [], nextThing: 0 };
 
@@ -597,6 +598,44 @@ device.addEventListener("click", (event) => {
   if (view === "home" && x >= sx + 4 && x <= sx + FRAME_W - 4 && y >= sy + 10 && y <= sy + FRAME_H - 2) choose(ICONS.indexOf("pet"));
 });
 
+// --- What each button does, after the pointer rests on it for 5 seconds -------------------------
+
+const TIP_AFTER = 5000;
+/** What the three buttons do now: ◀, ● and ▶. */
+function tips() {
+  if (view === "game") return ["tip_left", "tip_right", "tip_stop"];
+  if (view === "album") return ["tip_next_photo", "tip_photo", "tip_back"];
+  if (view === "radio") return ["tip_next_song", "tip_play", "tip_back"];
+  if (view === "stats") return ["tip_back", "tip_back", "tip_back"];
+  return ["tip_next_icon", "tip_use", "tip_back"];
+}
+
+let tipButton = -1;
+let tipTimer = 0;
+function hideTip() {
+  clearTimeout(tipTimer);
+  tipButton = -1;
+  tip.hidden = true;
+}
+device.addEventListener("pointermove", (event) => {
+  const box = device.getBoundingClientRect();
+  const x = ((event.clientX - box.left) / box.width) * device.width;
+  const y = ((event.clientY - box.top) / box.height) * device.height;
+  const button = BUTTONS.findIndex(([bx, by, radius]) => Math.hypot(x - bx, y - by) <= radius + 3);
+  if (button === tipButton) return;
+  hideTip();
+  if (button < 0) return;
+  tipButton = button;
+  tipTimer = setTimeout(() => {
+    const [bx, by, radius] = BUTTONS[button];
+    tip.textContent = say(tips()[button]);
+    Object.assign(tip.style, { left: `${bx}px`, top: `${by - radius - 4}px` });
+    tip.hidden = false;
+  }, TIP_AFTER);
+});
+device.addEventListener("pointerleave", hideTip);
+device.addEventListener("pointerdown", hideTip);
+
 addEventListener("keydown", (event) => {
   const button = { ArrowLeft: 0, Enter: 1, " ": 1, Escape: 2, Backspace: 2 }[event.key];
   if (view === "game" && event.key === "ArrowRight") press(1);
@@ -675,18 +714,18 @@ function drawHome(now) {
 function drawStats() {
   const rows = [["icon_food", "food"], ["icon_play", "joy"], ["icon_bath", "clean"], ["icon_sleep", "energy"]];
   rows.forEach(([icon, need], row) => {
-    const y = BAR + 2 + row * 11;
-    item(icon, 8, y);
+    const y = BAR + 4 + row * 14;
+    item(icon, 12, y);
     const full = Math.ceil(pet.needs[need] / 20);
-    for (let heart = 0; heart < 5; heart += 1) item(heart < full ? "heart" : "heart_empty", 26 + heart * 13, y);
+    for (let heart = 0; heart < 5; heart += 1) item(heart < full ? "heart" : "heart_empty", 34 + heart * 16, y);
   });
 }
 
 function drawAlbum() {
   if (page === 0 || photos.length === 0) {
     GIFTS.forEach((gift, index) => {
-      const x = 10 + (index % 3) * 32;
-      const y = BAR + 6 + Math.floor(index / 3) * 18;
+      const x = 14 + (index % 3) * 42;
+      const y = BAR + 8 + Math.floor(index / 3) * 22;
       const count = pet.gifts[gift] || 0;
       draw.globalAlpha = count ? 1 : 0.25;
       item(gift, x, y);

@@ -127,7 +127,7 @@ def frame(poses, name):
 
 # --- The device ----------------------------------------------------------------------------------
 
-DEVICE_SCALE = 3  # The page draws each pixel of the device as 3 x 3 pixels of the screen.
+DEVICE_SCALE = 4  # The page draws each pixel of the device as 4 x 4 pixels of the screen.
 DEVICE_PITCH = 10.7  # Pixels of art/device.png in one pixel of the device.
 DEVICE_PHASE = (7.1, 3.0)  # Where its pixel grid starts, x and y.
 # The three buttons, in pixels of the device: centre x, centre y, radius.
@@ -295,32 +295,37 @@ def main():
     atlas["device"] = {"size": [pixels.shape[1], pixels.shape[0]], "screen": list(screen), "buttons": BUTTONS, "scale": DEVICE_SCALE}
     (OUT / "atlas.json").write_text(json.dumps(atlas, indent=1) + "\n", encoding="utf-8")
 
-    make_preview(Image.fromarray(pixels, "RGBA"), screen, suki_poses(STAGES["grown"])["love"])
+    device = Image.fromarray(pixels, "RGBA")
+    make_preview(device, screen, suki_poses(STAGES["grown"])["love"], items, atlas)
     print("sprites/ and preview.png drawn; screen", screen)
 
 
-def make_preview(device, screen, suki):
-    """preview.png, 512 x 512: the device on a soft sky with Suki happy on its screen, and
-    Suki again, big, in front of it."""
-    sky = Image.new("RGBA", (512, 512))
-    for y in range(512):
-        t = y / 511
-        sky.paste((round(255 - 64 * t), round(255 - 31 * t), 255, 255), (0, y, 512, y + 1))
+def make_preview(device, screen, suki, items, atlas):
+    """preview.png: the whole device, on a transparent background, as the page shows it: Suki
+    happy on its sky, between its two bars of icons."""
     scale = DEVICE_SCALE
-    big = device.resize((device.width * scale, device.height * scale), Image.NEAREST)
-    x, y, w, h = screen
-    glass = Image.new("RGBA", (w * scale, h * scale))
-    for row in range(h * scale):
-        t = row / (h * scale)
-        glass.paste((round(205 + 50 * t), round(230 + 25 * t), 255, 255), (0, row, w * scale, row + 1))
-    glass.alpha_composite(suki, ((glass.width - suki.width) // 2, glass.height - suki.height - 6))
-    left, top = (512 - big.width) // 2, 24
-    sky.alpha_composite(glass, (left + x * scale, top + y * scale))
-    sky.alpha_composite(big, (left, top))
-    # And Suki big in front of it, so she is what the Catalog shows.
-    front = suki.resize((suki.width * 3, suki.height * 3), Image.NEAREST)
-    sky.alpha_composite(front, ((512 - front.width) // 2, 512 - front.height - 16))
-    sky.convert("RGB").save(ROOT / "preview.png", optimize=True)
+    width, height = device.width * scale, device.height * scale
+    x, y, w, h = (value * scale for value in screen)
+    bar = ICON + 1
+    glass = Image.new("RGBA", (w, h))
+    for row in range(h):
+        t = row / h
+        glass.paste((round(205 + 50 * t), round(230 + 25 * t), 255, 255), (0, row, w, row + 1))
+    glass.paste((255, 255, 255, 255), (0, h - bar - 6, w, h - bar))
+    glass.alpha_composite(suki, (12, h - bar - suki.height + 2))
+    bars = Image.new("RGBA", (w, h))
+    bars.paste((255, 255, 255, 190), (0, 0, w, bar))
+    bars.paste((255, 255, 255, 190), (0, h - bar, w, h))
+    bars.paste((191, 224, 255, 255), (0, 0, round(w / 4), bar))
+    glass.alpha_composite(bars)
+    for index, name in enumerate(ICON_ROWS[0]):
+        ix, iy = atlas["items"][name]
+        icon = items.crop((ix, iy, ix + ICON, iy + ICON))
+        glass.alpha_composite(icon, (round((index % 4) * w / 4 + (w / 4 - ICON) / 2), 1 if index < 4 else h - bar + 1))
+    picture = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    picture.alpha_composite(glass, (x, y))
+    picture.alpha_composite(device.resize((width, height), Image.NEAREST))
+    picture.save(ROOT / "preview.png", optimize=True)
 
 
 if __name__ == "__main__":

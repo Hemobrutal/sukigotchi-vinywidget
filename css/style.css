@@ -16,15 +16,15 @@ canvas {
 /* The device canvas is one pixel per pixel of the page; the pond is drawn 2 times bigger. */
 #device {
   left: 0;
-  width: 423px;
-  height: 291px;
+  width: 564px;
+  height: 388px;
   cursor: pointer;
 }
 
 #pond {
-  left: 429px;
+  left: 570px;
   width: 240px;
-  height: 288px;
+  height: 388px;
   cursor: none;
 }
 
@@ -74,6 +74,20 @@ canvas {
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
+}
+
+/* What a button does: a small label over it. The page places it. */
+#tip {
+  position: absolute;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(43, 53, 102, 0.92);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
 }
 
 #caption.night {

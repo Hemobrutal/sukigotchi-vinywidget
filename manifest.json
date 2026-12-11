@@ -19,8 +19,8 @@
   "lane": "web",
   "kind": "web",
   "window": {
-    "width": 423,
-    "height": 291,
+    "width": 564,
+    "height": 388,
     "layer_mode": "desktop",
     "click_through": false,
     "alpha_hit_test": true,
@@ -41,20 +41,147 @@
       "geocoding-api.open-meteo.com"
     ],
     "page": {
-      "width": 670,
-      "height": 300
+      "width": 810,
+      "height": 390
     },
     "storage_mb": 64,
     "settings": [
-      { "id": "pet_name", "name": "Her name", "type": "text", "default": "Suki" },
-      { "id": "use_theme_color", "name": "Paint the device in the VinyDesk accent", "type": "switch", "default": true },
-      { "id": "shell_color", "name": "Colour of the device", "type": "color", "default": "#5d9df6" },
-      { "id": "time_speed", "name": "How fast she needs you", "type": "choice", "default": "normal", "options": ["relaxed", "normal", "fast"] },
-      { "id": "sounds", "name": "Sounds", "type": "switch", "default": true },
-      { "id": "volume", "name": "Volume", "type": "number", "default": 60, "min": 0, "max": 100 },
-      { "id": "city", "name": "Your city, for the weather (empty: no weather)", "type": "text", "default": "" },
-      { "id": "music_bubble", "name": "Say the song that plays", "type": "switch", "default": true },
-      { "id": "night", "name": "Night sky", "type": "choice", "default": "theme", "options": ["theme", "always", "never"] }
+      {
+        "id": "pet_name",
+        "name": "Her name",
+        "name_i18n": {
+          "es": "Su nombre",
+          "ja": "なまえ"
+        },
+        "type": "text",
+        "default": "Suki"
+      },
+      {
+        "id": "use_theme_color",
+        "name": "Paint the device in the VinyDesk accent",
+        "name_i18n": {
+          "es": "Pintar el aparato con el acento de VinyDesk",
+          "ja": "VinyDesk のアクセント色でぬる"
+        },
+        "type": "switch",
+        "default": true
+      },
+      {
+        "id": "shell_color",
+        "name": "Colour of the device",
+        "name_i18n": {
+          "es": "Color del aparato",
+          "ja": "本体の色"
+        },
+        "type": "color",
+        "default": "#5d9df6"
+      },
+      {
+        "id": "time_speed",
+        "name": "How fast she needs you",
+        "name_i18n": {
+          "es": "Cuánto te necesita",
+          "ja": "おせわのペース"
+        },
+        "type": "choice",
+        "default": "normal",
+        "options": [
+          "relaxed",
+          "normal",
+          "fast"
+        ],
+        "options_i18n": {
+          "en": [
+            "Relaxed",
+            "Normal",
+            "Fast"
+          ],
+          "es": [
+            "Tranquila",
+            "Normal",
+            "Rápida"
+          ],
+          "ja": [
+            "のんびり",
+            "ふつう",
+            "はやい"
+          ]
+        }
+      },
+      {
+        "id": "sounds",
+        "name": "Sounds",
+        "name_i18n": {
+          "es": "Sonidos",
+          "ja": "おと"
+        },
+        "type": "switch",
+        "default": true
+      },
+      {
+        "id": "volume",
+        "name": "Volume",
+        "name_i18n": {
+          "es": "Volumen",
+          "ja": "おんりょう"
+        },
+        "type": "number",
+        "default": 60,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "city",
+        "name": "Your city, for the weather (empty: no weather)",
+        "name_i18n": {
+          "es": "Tu ciudad, para el tiempo (vacío: sin tiempo)",
+          "ja": "天気を見る町（空なら天気なし）"
+        },
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "music_bubble",
+        "name": "Say the song that plays",
+        "name_i18n": {
+          "es": "Decir la canción que suena",
+          "ja": "流れている曲を言う"
+        },
+        "type": "switch",
+        "default": true
+      },
+      {
+        "id": "night",
+        "name": "Night sky",
+        "name_i18n": {
+          "es": "Cielo de noche",
+          "ja": "夜の空"
+        },
+        "type": "choice",
+        "default": "theme",
+        "options": [
+          "theme",
+          "always",
+          "never"
+        ],
+        "options_i18n": {
+          "en": [
+            "With the theme",
+            "Always",
+            "Never"
+          ],
+          "es": [
+            "Con el tema",
+            "Siempre",
+            "Nunca"
+          ],
+          "ja": [
+            "テーマにあわせる",
+            "いつも",
+            "なし"
+          ]
+        }
+      }
     ]
   }
 }

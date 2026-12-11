@@ -49,16 +49,16 @@ En el Studio, en las opciones del widget → **Ajustes del widget**:
 
 | Ajuste | |
 | :--- | :--- |
-| Her name (su nombre) | «Suki» al empezar. |
-| Paint the device in the VinyDesk accent (pintar el aparato con el acento) | Encendido: el color de tu tema. Apagado: el color de debajo. |
-| Colour of the device (color del aparato) | |
-| How fast she needs you (lo rápido que te necesita) | `relaxed` (tranquila), `normal` o `fast` (rápida). |
-| Sounds y Volume (sonidos y volumen) | Sus pitidos chiptune, hechos en la página (sin archivos de sonido), y el volumen de su radio. |
-| Your city (tu ciudad) | Para el tiempo. Vacío: sin tiempo, y no se pide nada a Internet. |
-| Say the song that plays (decir la canción que suena) | |
-| Night sky (cielo de noche) | `theme` (con el tema oscuro), `always` (siempre) o `never` (nunca). |
+| Su nombre | «Suki» al empezar. |
+| Pintar el aparato con el acento de VinyDesk | Encendido: el color de tu tema. Apagado: el color de debajo. |
+| Color del aparato | |
+| Cuánto te necesita | Tranquila, Normal o Rápida. |
+| Sonidos y Volumen | Sus pitidos chiptune, hechos en la página (sin archivos de sonido), y el volumen de su radio. |
+| Tu ciudad | Para el tiempo. Vacío: sin tiempo, y no se pide nada a Internet. |
+| Decir la canción que suena | |
+| Cielo de noche | Con el tema (oscuro), Siempre o Nunca. |
 
-Los nombres de los ajustes están en inglés porque el manifiesto aún no los traduce.
+Los ajustes salen en el idioma de VinyDesk (inglés, español o japonés): el manifiesto trae sus nombres en `name_i18n` y los de las opciones en `options_i18n`.
 
 ## Sus datos
 

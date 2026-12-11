@@ -13,6 +13,9 @@ const TEXT = {
     sad: "Play with me?", now: "♪ {song}", sleeping: "Zzz…", tired: "So sleepy…",
     baby: "baby", little: "little", grown: "grown", days: "{n} days", day: "1 day",
     gifts: "Gifts", photos: "Photo {n} of {total}", no_photos: "● takes a photo",
+    tip_next_icon: "Next icon", tip_use: "Use it", tip_back: "Back", tip_left: "Swim left",
+    tip_right: "Swim right", tip_stop: "Stop the game", tip_next_photo: "Next photo",
+    tip_photo: "Take a photo", tip_next_song: "Next song", tip_play: "Play or pause",
   },
   es: {
     food: "Comer", play: "Jugar", bath: "Baño", sleep: "Dormir", pet: "Mimos", stats: "Cómo está",
@@ -26,6 +29,9 @@ const TEXT = {
     sad: "¿Jugamos?", now: "♪ {song}", sleeping: "Zzz…", tired: "Qué sueño…",
     baby: "bebé", little: "pequeña", grown: "mayor", days: "{n} días", day: "1 día",
     gifts: "Regalos", photos: "Foto {n} de {total}", no_photos: "● hace una foto",
+    tip_next_icon: "Siguiente icono", tip_use: "Usar", tip_back: "Volver", tip_left: "Nadar a la izquierda",
+    tip_right: "Nadar a la derecha", tip_stop: "Terminar el juego", tip_next_photo: "Siguiente foto",
+    tip_photo: "Hacer una foto", tip_next_song: "Siguiente canción", tip_play: "Poner o pausar",
   },
   ja: {
     food: "ごはん", play: "あそぶ", bath: "おふろ", sleep: "ねる", pet: "なでる", stats: "ようす",
@@ -39,6 +45,9 @@ const TEXT = {
     sad: "あそぼ？", now: "♪ {song}", sleeping: "Zzz…", tired: "ねむい…",
     baby: "あかちゃん", little: "こども", grown: "おとな", days: "{n}日", day: "1日",
     gifts: "プレゼント", photos: "しゃしん {n}/{total}", no_photos: "● でしゃしん",
+    tip_next_icon: "つぎのアイコン", tip_use: "けってい", tip_back: "もどる", tip_left: "ひだりへおよぐ",
+    tip_right: "みぎへおよぐ", tip_stop: "ゲームをやめる", tip_next_photo: "つぎのしゃしん",
+    tip_photo: "しゃしんをとる", tip_next_song: "つぎの曲", tip_play: "さいせい／一時停止",
   },
 };
 

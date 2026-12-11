@@ -52,11 +52,13 @@ In the Studio, in the widget's options → **Widget settings**:
 | Her name | "Suki" by default. |
 | Paint the device in the VinyDesk accent | On: the colour of your theme. Off: the colour below. |
 | Colour of the device | |
-| How fast she needs you | `relaxed`, `normal` or `fast`. |
+| How fast she needs you | Relaxed, Normal or Fast. |
 | Sounds and Volume | Her little chiptune blips, made in the page (no sound files), and the volume of her radio. |
 | Your city | For the weather. Empty: no weather, and nothing is asked online. |
 | Say the song that plays | |
-| Night sky | `theme` (with the dark theme), `always` or `never`. |
+| Night sky | With the theme (dark), Always or Never. |
+
+The settings show in the language of VinyDesk (English, Spanish or Japanese): the manifest carries their names in `name_i18n` and those of the options in `options_i18n`.
 
 ## Her data
 
